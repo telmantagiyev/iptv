@@ -1,0 +1,60 @@
+name: Update playlist and guide
+
+on:
+  schedule:
+    - cron: "23 1,9,17 * * *"   # 05:23, 13:23 and 21:23 in Baku
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: python3 -m unittest discover -s tests
+
+      - name: Get the last published guide
+        run: |
+          if git fetch -q --depth=1 origin live; then
+            git show FETCH_HEAD:guide.xml.gz > previous.xml.gz || rm -f previous.xml.gz
+          fi
+
+      - name: Build
+        id: build
+        run: |
+          code=0
+          python3 update.py --previous previous.xml.gz \
+            --base-url "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/live" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat public/STATUS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to the live branch
+        run: |
+          cd public
+          git init -q -b live
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Update $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
+
+      - name: Keep the schedule switched on
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update.yml/enable"
+
+      - name: Report a bad guide
+        if: steps.build.outputs.code != '0'
+        run: exit 1
