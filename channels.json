@@ -46,6 +46,7 @@
     {"id": "HTSporTV.tr", "name": "HT Spor", "group": "Türkiyə", "logo": "https://www.htspor.com/images/manifest/social-share-logo.png", "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web", "guide": [["tr3", "HT.SPOR.tr"]]},
     {"id": "TRTMuzik.tr", "name": "TRT Müzik", "group": "Türkiyə", "logo": "https://i.imgur.com/JgUzRH8.png", "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8", "guide": [["tr3", "TRT.MÜZİK.tr"]]},
     {"id": "KralPopTV.tr", "name": "Kral Pop", "group": "Türkiyə", "logo": "https://i.imgur.com/ch365lh.png", "url": "https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web", "guide": []},
+    {"id": "Number1TV.tr", "name": "Number 1 TV", "group": "Türkiyə", "logo": "https://i.imgur.com/02cDIBi.png", "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8", "guide": [["tr3", "NUMBER1.TV.HD.tr"]]},
     {"id": "TRTCocuk.tr", "name": "TRT Çocuk", "group": "Türkiyə", "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png", "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8", "guide": [["tr3", "TRT.ÇOCUK.tr"]]},
     {"id": "MinikaCocuk.tr", "name": "Minika Çocuk", "group": "Türkiyə", "logo": "https://i.imgur.com/VCywMTv.png", "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8", "guide": [["tr3", "MİNİKA.ÇOCUK.tr"]]},
     {"id": "MinikaGo.tr", "name": "Minika Go", "group": "Türkiyə", "logo": "https://i.imgur.com/qIoipDq.png", "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8", "guide": [["tr3", "MİNİKA.GO.tr"]]},
@@ -79,8 +80,7 @@
     {"id": "FIFAPlus.uk", "name": "FIFA+", "group": "Beynəlxalq", "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png", "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8", "guide": []},
     {"id": "RedBullTV.at", "name": "Red Bull TV", "group": "Beynəlxalq", "logo": "https://i.postimg.cc/8c78JM28/image.png", "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8", "guide": [["epgone", "6039"]]},
     {"id": "FashionTVParisLOriginal.fr", "name": "FashionTV", "group": "Beynəlxalq", "logo": "https://i.imgur.com/GFTAN5Q.png", "url": "https://edge-fast3.evrideo.tv/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8", "guide": [["epgone", "2491"]]},
-    {"id": "Now70s.uk", "name": "NOW 70s", "group": "Beynəlxalq", "logo": "https://i.imgur.com/qiCCX5X.png", "url": "https://lightning-now70s-samsungnz.amagi.tv/playlist.m3u8", "guide": [["uk1", "NOW.70s.uk"]]},
-    {"id": "Now80s.uk", "name": "NOW 80s", "group": "Beynəlxalq", "logo": "https://i.imgur.com/YyPnMeB.png", "url": "https://lightning-now80s-samsungnz.amagi.tv/playlist.m3u8", "guide": [["uk1", "NOW.80s.uk"]]},
-    {"id": "NOWRock.uk", "name": "NOW Rock", "group": "Beynəlxalq", "logo": "https://i.imgur.com/GuM4GnX.png", "url": "https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8", "guide": [["uk1", "Now.Rock.uk"]]}
+    {"id": "VevoPop.us", "name": "Vevo Pop", "group": "Beynəlxalq", "logo": "https://i.imgur.com/dZHktKR.png", "url": "https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8", "guide": []},
+    {"id": "DeluxeMusic.de", "name": "Deluxe Music", "group": "Beynəlxalq", "logo": "https://i.imgur.com/HimuPPb.png", "url": "https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8", "guide": []}
   ]
 }
