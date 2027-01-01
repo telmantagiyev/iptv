@@ -35,6 +35,25 @@ class Tidy(unittest.TestCase):
         self.assertEqual([(r[0], r[1], r[2]) for r in got], [(at(0), at(1), "A"), (at(1), at(3), "B")])
 
 
+class Join(unittest.TestCase):
+    def test_later_source_continues_where_the_first_ends(self):
+        first = [(at(-1), at(1), "A", ""), (at(1), at(2), "B", "")]
+        second = [(at(0), at(1), "other A", ""), (at(1), at(3), "spans the end", ""), (at(3), at(4), "C", "")]
+        got, used = update.join([("s1", first), ("s2", second)], NOW)
+        self.assertEqual([(r[0], r[1], r[2]) for r in got],
+                         [(at(-1), at(1), "A"), (at(1), at(2), "B"), (at(2), at(3), "spans the end"), (at(3), at(4), "C")])
+        self.assertEqual(used, ["s1", "s2"])
+
+    def test_source_that_adds_nothing_is_not_named(self):
+        rows = [(at(0), at(2), "A", "")]
+        self.assertEqual(update.join([("s1", rows), ("s2", rows), ("s3", [])], NOW), (rows, ["s1"]))
+
+    def test_only_old_programmes_do_not_count(self):
+        late = [(at(0), at(1), "Now", "")]
+        self.assertEqual(update.join([("s1", [(at(-3), at(-2), "Past", "")]), ("s2", late)], NOW), (late, ["s2"]))
+        self.assertEqual(update.join([("s1", [(at(-3), at(-2), "Past", "")])], NOW), ([], []))
+
+
 class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()

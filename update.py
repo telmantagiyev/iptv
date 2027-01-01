@@ -117,8 +117,28 @@ def tidy(programmes):
     return result
 
 
+def join(parts, now):
+    """Use the first source that has something ahead; later ones only continue after it ends.
+
+    `parts` is [(source name, programmes)], best first. Returns (programmes, names used).
+    """
+    result, used = [], []
+    for name, programmes in parts:
+        programmes = tidy(programmes)
+        if not any(p[1] > now for p in programmes):
+            continue
+        if result:
+            edge = result[-1][1]
+            programmes = [(max(p[0], edge), *p[1:]) for p in programmes if p[1] >= edge + timedelta(minutes=5)]
+        if programmes:
+            result += programmes
+            if name not in used:
+                used.append(name)
+    return result, used
+
+
 def previous_guide(path, start, end):
-    """Programmes published last time, used only when every source of a channel fails."""
+    """Programmes published last time, used where the sources have nothing."""
     if not path or not os.path.exists(path):
         return {}
     try:
@@ -206,15 +226,10 @@ def main():
     guide, origin = {}, {}
     for channel in channels:
         key = channel["id"]
-        for source, source_id in channel["guide"]:
-            programmes = tidy(loaded.get(source, {}).get(source_id, []))
-            if any(p[1] > now for p in programmes):
-                guide[key], origin[key] = programmes, source
-                break
-        else:
-            programmes = tidy(old.get(key, []))
-            if any(p[1] > now for p in programmes):
-                guide[key], origin[key] = programmes, "last run"
+        parts = [(source, loaded.get(source, {}).get(source_id, [])) for source, source_id in channel["guide"]]
+        programmes, used = join(parts + [("last run", old.get(key, []))], now)
+        if programmes:
+            guide[key], origin[key] = programmes, " + ".join(used)
 
     links = {}
     if not args.skip_links:

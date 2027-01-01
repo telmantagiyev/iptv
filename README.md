@@ -21,7 +21,7 @@ EPG linki playlistin içindədir. Tətbiq onu özü tanımasa:
 Kanalların nömrəsi fayldakı sıradır.
 
 - `url`: yayım linki
-- `guide`: EPG mənbəyi və oradakı kanal kodu; birinci işləyən götürülür, yoxdursa `[]`
+- `guide`: EPG mənbəyi və oradakı kanal kodu; birincisi əsasdır, bitən yerdən növbətisi davam edir; heç biri yoxdursa `[]`
 
 ## Fayllar
 
